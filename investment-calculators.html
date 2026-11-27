@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Инвестиционные калькуляторы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#EDF1EE;--panel:#FAFBFA;--ink:#15221E;--mute:#5A6B65;--line:#D3DCD7;--acc:#0E6B5A;--acc2:#B7791F;--field:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101816;--panel:#16211E;--ink:#E6EEEA;--mute:#93A59E;--line:#2A3A35;--acc:#4FC3A8;--acc2:#E0A94A;--field:#0F1916;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101816;--panel:#16211E;--ink:#E6EEEA;--mute:#93A59E;--line:#2A3A35;--acc:#4FC3A8;--acc2:#E0A94A;--field:#0F1916;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 20px 40px}
+h1{font-size:28px;line-height:1.2;font-weight:600;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 24px;max-width:60ch}
+.layout{display:grid;grid-template-columns:230px 1fr;gap:28px;align-items:start}
+nav{display:flex;flex-direction:column;border-left:1px solid var(--line)}
+nav a{color:var(--mute);text-decoration:none;padding:9px 14px;margin-left:-1px;border-left:3px solid transparent;font-weight:500}
+nav a:hover{color:var(--ink)}
+nav a.on{color:var(--ink);border-left-color:var(--acc);background:var(--panel)}
+nav a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:24px}
+h2{font-size:20px;margin:0 0 2px;font-weight:600}
+.desc{color:var(--mute);margin:0 0 20px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px}
+.fld{margin-bottom:14px}.fld.hide{display:none}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.in{display:flex;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:6px}
+.in:focus-within{border-color:var(--acc)}
+input,select{width:100%;border:0;background:transparent;color:var(--ink);font:inherit;padding:9px 10px;min-width:0}
+select{cursor:pointer}select option{background:var(--panel);color:var(--ink)}
+input:focus-visible,select:focus-visible{outline:0}
+.u{padding:0 10px;color:var(--mute);font-size:14px;white-space:nowrap}
+.hero{font-size:14px;color:var(--mute)}
+.big{font-size:40px;line-height:1.1;font-weight:600;color:var(--acc);font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:2px 0 14px;overflow-wrap:anywhere}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin-bottom:6px}
+.bar i{display:block;height:100%}.c-a{background:var(--acc)}.c-b{background:var(--acc2)}.c-m{background:var(--mute)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin-bottom:14px}
+.leg b{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}
+dl{margin:0}dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid var(--line)}
+dt{color:var(--mute)}dd{margin:0;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute);margin:14px 0 0}
+.warn{color:var(--acc2)}
+svg.ch{width:100%;height:auto;margin-top:16px;display:block}
+.l0{stroke:var(--acc);stroke-width:2.5}.l1{stroke:var(--mute);stroke-width:2;stroke-dasharray:5 4}
+svg text{fill:var(--mute);font-size:11px;font-family:inherit}
+.foot{color:var(--mute);font-size:13px;margin-top:22px}
+@media (max-width:820px){
+.layout{grid-template-columns:1fr;gap:16px}
+nav{flex-direction:row;overflow-x:auto;border-left:0;border-bottom:1px solid var(--line)}
+nav a{white-space:nowrap;border-left:0;border-bottom:3px solid transparent;margin:0 0 -1px}
+nav a.on{border-bottom-color:var(--acc)}
+.cols{grid-template-columns:1fr}.card{padding:18px}.big{font-size:32px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Инвестиционные калькуляторы</h1>
+<p class="sub">Семь инструментов для быстрых прикидок: выберите калькулятор, измените вводные — результат пересчитается сразу.</p>
+<div class="layout">
+<nav id="nav" aria-label="Калькуляторы"></nav>
+<main class="card" id="main"></main>
+</div>
+<p class="foot">Расчёты ориентировочные и упрощённые, не являются индивидуальной инвестиционной рекомендацией.</p>
+</div>
+<script>
+const F=(n,d=0)=>isFinite(n)?n.toLocaleString('ru-RU',{maximumFractionDigits:d,minimumFractionDigits:d}):'—';
+const R=n=>F(n,0)+' ₽',P=n=>F(n,2)+' %';
+const yrs=m=>{const y=Math.floor(m/12),k=m%12;return (y?y+' г. ':'')+(k?k+' мес.':'')||'0 мес.'};
+function chart(xs,ser){
+ const W=640,H=200,pl=8,pb=22,mx=Math.max(1,...ser.flatMap(s=>s.d));
+ const X=i=>pl+i*(W-2*pl)/Math.max(xs.length-1,1),Y=v=>H-pb-(v/mx)*(H-pb-10);
+ const lines=ser.map((s,j)=>`<polyline fill="none" class="l${j}" stroke-linejoin="round" points="${s.d.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"/>`).join('');
+ const leg=ser.map((s,j)=>`<span><b style="background:${j?'var(--mute)':'var(--acc)'}"></b>${s.n}</span>`).join('');
+ return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="График по годам"><line x1="${pl}" x2="${W-pl}" y1="${H-pb}" y2="${H-pb}" stroke="var(--line)"/>${lines}<text x="${pl}" y="${H-6}">${xs[0]} г.</text><text x="${W-pl}" y="${H-6}" text-anchor="end">${xs[xs.length-1]} г.</text><text x="${pl}" y="10">${F(mx)} ₽</text></svg><div class="leg" style="margin-top:8px">${leg}</div>`;
+}
+const C=[
+{id:'compound',t:'Сложный процент',d:'Рост капитала с регулярными пополнениями.',
+f:[{k:'p0',l:'Начальная сумма',v:100000,u:'₽'},{k:'pm',l:'Пополнение каждый месяц',v:10000,u:'₽'},{k:'r',l:'Доходность в год',v:12,u:'%'},{k:'t',l:'Срок',v:10,u:'лет'},{k:'cap',l:'Капитализация',v:'m',o:[['m','Каждый месяц'],['y','Раз в год']]}],
+c(v){const n=Math.round(v.t*12);let b=v.p0,dep=v.p0,pend=0;const d=[b],xs=[0],dd=[dep];
+ for(let m=1;m<=n;m++){b+=v.pm;dep+=v.pm;const i=b*v.r/1200;if(v.cap=='m')b+=i;else pend+=i;if(m%12==0||m==n){b+=pend;pend=0;d.push(b);dd.push(dep);xs.push(+(m/12).toFixed(1))}}
+ return{h:'Итоговая сумма',big:R(b),split:[{l:'Внесено',v:dep,c:'m'},{l:'Доход',v:b-dep,c:'a'}],
+ rows:[['Внесено всего',R(dep)],['Доход от процентов',R(b-dep)],['Капитал вырос в',F(b/dep,2)+' раза к вложенному']],ch:chart(xs,[{n:'Капитал',d},{n:'Внесено',d:dd}])}}},
+{id:'dividend',t:'Дивидендная доходность',d:'Что приносят дивиденды до и после налога.',
+f:[{k:'pr',l:'Цена акции',v:300,u:'₽'},{k:'dv',l:'Дивиденд на акцию за год',v:30,u:'₽'},{k:'q',l:'Количество акций',v:100,u:'шт.'},{k:'tx',l:'Налог на дивиденды',v:13,u:'%'},{k:'g',l:'Рост дивиденда в год',v:5,u:'%'},{k:'y',l:'Горизонт',v:5,u:'лет'}],
+c(v){const inv=v.pr*v.q,gr=v.dv*v.q,tax=gr*v.tx/100,net=gr-tax;let s=0;for(let k=0;k<v.y;k++)s+=net*Math.pow(1+v.g/100,k);
+ const last=net*Math.pow(1+v.g/100,Math.max(v.y-1,0));
+ return{h:'Дивидендная доходность (до налога)',big:P(v.dv/v.pr*100),split:[{l:'На руки',v:net,c:'a'},{l:'Налог',v:tax,c:'b'}],
+ rows:[['Вложено',R(inv)],['Дивиденды за год до налога',R(gr)],['Налог',R(tax)],['Дивиденды за год на руки',R(net)],['Доходность на руки',P(net/inv*100)],['Получите за '+v.y+' лет (на руки)',R(s)],['Доходность на вложенное в последний год',P(last/inv*100)]],
+ note:'Рост дивиденда — ваше предположение, гарантий выплат нет.'}}},
+{id:'bond',t:'Облигации: НКД и налоги',d:'Доходность к погашению после комиссии и НДФЛ.',
+f:[{k:'pr',l:'Цена, % от номинала',v:96,u:'%'},{k:'nom',l:'Номинал',v:1000,u:'₽'},{k:'nkd',l:'НКД на одну облигацию',v:18,u:'₽'},{k:'cp',l:'Купоны за год на одну облигацию',v:120,u:'₽'},{k:'dy',l:'Дней до погашения',v:730,u:'дн.'},{k:'q',l:'Количество облигаций',v:100,u:'шт.'},{k:'fee',l:'Комиссия брокера',v:0.1,u:'%'},{k:'tx',l:'НДФЛ',v:13,u:'%'}],
+c(v){const pp=v.nom*v.pr/100,one=pp+v.nkd,inv=one*v.q*(1+v.fee/100),fee=one*v.q*v.fee/100,
+ cpn=v.cp*v.dy/365*v.q,gain=(v.nom-pp)*v.q,base=cpn+gain-fee,tax=Math.max(0,base)*v.tx/100,gross=cpn+gain-fee,net=gross-tax,k=365/Math.max(v.dy,1);
+ return{h:'Доходность к погашению после налога, годовых',big:P((Math.pow(1+net/inv,k)-1)*100),
+ split:[{l:'Чистая прибыль',v:Math.max(net,0),c:'a'},{l:'Налог',v:tax,c:'b'},{l:'Комиссия',v:fee,c:'m'}],
+ rows:[['Вложить сейчас (с НКД и комиссией)',R(inv)],['Из них НКД',R(v.nkd*v.q)],['Купонный доход (за вычетом НКД)',R(cpn)],['Разница номинала и цены',R(gain)],['Налог',R(tax)],['Чистая прибыль',R(net)],['Доходность до налога, годовых',P((Math.pow(1+gross/inv,k)-1)*100)],['Простая доходность после налога, годовых',P(net/inv*k*100)],['Текущая доходность (купон к цене)',P(v.cp/pp*100)]],
+ note:'Упрощённо: купоны считаются равномерно по дням, налог — по единой ставке, льготы (ЛДВ) и прогрессивная шкала не учтены. НКД, уплаченный при покупке, уменьшает налоговую базу.'}}},
+{id:'reinvest',t:'Реинвестирование выплат',d:'Сравнение: вкладывать выплаты обратно или забирать.',
+f:[{k:'p0',l:'Стартовая сумма',v:500000,u:'₽'},{k:'r',l:'Выплаты в год от капитала',v:10,u:'%'},{k:'fr',l:'Как часто выплаты',v:12,o:[[12,'Каждый месяц'],[4,'Раз в квартал'],[2,'Раз в полгода'],[1,'Раз в год']]},{k:'t',l:'Срок',v:10,u:'лет'},{k:'sh',l:'Какую часть выплат реинвестировать',v:100,u:'%'},{k:'tx',l:'Налог на выплаты',v:13,u:'%'}],
+c(v){const n=Math.round(v.t*v.fr),w=v.fr;let b=v.p0,out=0,po=0;const A=[v.p0],B=[v.p0],xs=[0];const fixed=v.p0*v.r/100/w*(1-v.tx/100);
+ for(let i=1;i<=n;i++){const pay=b*v.r/100/w*(1-v.tx/100);b+=pay*v.sh/100;out+=pay*(1-v.sh/100);po+=fixed;if(i%w==0||i==n){A.push(b+out);B.push(v.p0+po);xs.push(+(i/w).toFixed(1))}}
+ const tot=b+out,alt=v.p0+po;
+ return{h:'Капитал + полученные выплаты',big:R(tot),split:[{l:'Стартовая сумма',v:v.p0,c:'m'},{l:'Выплаты и рост',v:tot-v.p0,c:'a'}],
+ rows:[['Капитал в конце срока',R(b)],['Выплаты, которые вы забрали',R(out)],['Без реинвестирования итого',R(alt)],['Выигрыш от реинвестирования',R(tot-alt)]],ch:chart(xs,[{n:'С вашей долей реинвестирования',d:A},{n:'Без реинвестирования',d:B}]),
+ note:'Доходность считается постоянной, цена вложений не меняется.'}}},
+{id:'average',t:'Усреднение позиции',d:'Новая средняя цена после докупки и расчёт под цель.',
+f:[{k:'q0',l:'Сейчас в позиции',v:100,u:'шт.'},{k:'p0',l:'Средняя цена покупки',v:250,u:'₽'},{k:'q1',l:'Докупаете',v:50,u:'шт.'},{k:'p1',l:'Цена докупки',v:200,u:'₽'},{k:'fee',l:'Комиссия на докупку',v:0.1,u:'%'},{k:'tg',l:'Желаемая средняя цена (необязательно)',v:220,u:'₽'}],
+c(v){const nq=v.q0+v.q1,c1=v.q1*v.p1*(1+v.fee/100),avg=(v.q0*v.p0+c1)/nq;let tg='Введите желаемую цену, чтобы узнать нужный объём';
+ if(v.tg>0){if(v.tg<v.p0&&v.tg>v.p1){const q=Math.ceil(v.q0*(v.p0-v.tg)/(v.tg-v.p1));tg=F(q)+' шт. на '+R(q*v.p1)}else tg='Недостижимо: цель должна быть между ценой докупки и средней ценой'}
+ return{h:'Новая средняя цена',big:F(avg,2)+' ₽',split:[{l:'Было',v:v.q0*v.p0,c:'m'},{l:'Докупка',v:c1,c:'a'}],
+ rows:[['Изменение средней цены',P((avg/v.p0-1)*100)],['Всего бумаг',F(nq)+' шт.'],['Вложено всего',R(v.q0*v.p0+c1)],['Цена выхода в ноль (без комиссии на продажу)',F(avg,2)+' ₽'],['Докупить до желаемой средней',tg]],
+ note:'Усреднение снижает среднюю цену, но увеличивает долю одной бумаги в портфеле.'}}},
+{id:'fx',t:'Валютная доходность',d:'Результат в рублях: эффект курса и эффект самого актива.',
+f:[{k:'rub',l:'Вложено',v:1000000,u:'₽'},{k:'b',l:'Курс при покупке',v:85,u:'₽'},{k:'s',l:'Курс при продаже',v:95,u:'₽'},{k:'ret',l:'Доходность актива в валюте за срок',v:6,u:'%'},{k:'mo',l:'Срок',v:12,u:'мес.'},{k:'fee',l:'Комиссия конвертации (в одну сторону)',v:0.3,u:'%'}],
+c(v){const cur=v.rub*(1-v.fee/100)/v.b,end=cur*(1+v.ret/100),out=end*v.s*(1-v.fee/100),pnl=out-v.rub,pc=out/v.rub-1;
+ return{h:'Итог в рублях',big:R(out),split:[{l:'Вложено',v:v.rub,c:'m'},{l:pnl>=0?'Прибыль':'Убыток',v:Math.abs(pnl),c:pnl>=0?'a':'b'}],
+ rows:[['Прибыль / убыток',(pnl>=0?'+':'−')+R(Math.abs(pnl))],['Доходность за срок',P(pc*100)],['Доходность в год',P((Math.pow(1+pc,12/Math.max(v.mo,1))-1)*100)],['Куплено валюты',F(cur,2)],['Стоимость в валюте при продаже',F(end,2)],['Эффект курса',P((v.s/v.b-1)*100)],['Эффект актива',P(v.ret)],['Курс продажи для безубыточности',F(v.rub/(end*(1-v.fee/100)),2)+' ₽']],
+ note:'Налоги не учтены: курсовая разница и доход по активу облагаются по правилам вашего статуса.'}}},
+{id:'goal',t:'Достижение цели',d:'Сколько откладывать или когда вы накопите нужную сумму.',
+f:[{k:'mode',l:'Что посчитать',v:'pmt',o:[['pmt','Сколько откладывать в месяц'],['time','Через сколько накоплю']]},{k:'tg',l:'Цель в сегодняшних деньгах',v:5000000,u:'₽'},{k:'p0',l:'Уже накоплено',v:300000,u:'₽'},{k:'t',l:'Срок',v:10,u:'лет',when:v=>v.mode=='pmt'},{k:'pm',l:'Откладываю в месяц',v:30000,u:'₽',when:v=>v.mode=='time'},{k:'r',l:'Доходность в год',v:10,u:'%'},{k:'inf',l:'Инфляция в год (0 — не учитывать)',v:5,u:'%'}],
+c(v){const m=Math.pow(1+v.r/100,1/12)-1,xs=[0],d=[v.p0];
+ if(v.mode=='pmt'){const n=Math.round(v.t*12),T=v.tg*Math.pow(1+v.inf/100,n/12),gr=v.p0*Math.pow(1+m,n),need=T-gr;
+  const pm=need<=0?0:(m>0?need*m/(Math.pow(1+m,n)-1):need/n);let b=v.p0;
+  for(let i=1;i<=n;i++){b=b*(1+m)+pm;if(i%12==0||i==n){d.push(b);xs.push(+(i/12).toFixed(1))}}
+  const dep=v.p0+pm*n;
+  return{h:need<=0?'Откладывать не нужно — накопленного хватит':'Откладывать в месяц',big:R(pm),split:[{l:'Внесёте',v:dep,c:'m'},{l:'Доход',v:Math.max(T-dep,0),c:'a'}],
+  rows:[['Цель с учётом инфляции',R(T)],['Внесёте всего',R(dep)],['Заработает капитал',R(Math.max(T-dep,0))]],ch:chart(xs,[{n:'Капитал',d}])}}
+ let b=v.p0,mo=0,hit=b>=v.tg;
+ while(!hit&&mo<1200){mo++;b=b*(1+m)+v.pm;if(mo%12==0){d.push(b);xs.push(mo/12)}hit=b>=v.tg*Math.pow(1+v.inf/100,mo/12)}
+ if(!hit)return{h:'Срок',big:'больше 100 лет',rows:[['Вывод','Увеличьте взнос или доходность']]};
+ if(mo%12){d.push(b);xs.push(+(mo/12).toFixed(1))}
+ const T=v.tg*Math.pow(1+v.inf/100,mo/12),dep=v.p0+v.pm*mo;
+ return{h:'Цель будет достигнута через',big:yrs(mo),split:[{l:'Внесёте',v:dep,c:'m'},{l:'Доход',v:Math.max(b-dep,0),c:'a'}],
+ rows:[['Цель с учётом инфляции к этому сроку',R(T)],['Капитал к этому сроку',R(b)],['Внесёте всего',R(dep)]],ch:xs.length>1?chart(xs,[{n:'Капитал',d}]):''}}}
+];
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+nav.innerHTML=C.map(c=>`<a href="#${c.id}" data-id="${c.id}">${c.t}</a>`).join('');
+let cur=C[0],vals={};
+function build(c){
+ cur=c;vals={};c.f.forEach(f=>vals[f.k]=f.v);
+ main.innerHTML=`<h2>${c.t}</h2><p class="desc">${c.d}</p><div class="cols"><div id="form">${c.f.map(f=>`<div class="fld" data-k="${f.k}"><label for="f_${f.k}">${f.l}</label><div class="in">${f.o?`<select id="f_${f.k}">${f.o.map(o=>`<option value="${o[0]}"${o[0]==f.v?' selected':''}>${o[1]}</option>`).join('')}</select>`:`<input id="f_${f.k}" type="text" inputmode="decimal" autocomplete="off" value="${f.v}">`}${f.u?`<span class="u">${f.u}</span>`:''}</div></div>`).join('')}</div><div id="res" aria-live="polite"></div></div>`;
+ main.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',()=>{const f=c.f.find(x=>'f_'+x.k==el.id);
+  vals[f.k]=f.o?(isNaN(+el.value)?el.value:+el.value):parseFloat(String(el.value).replace(/\s/g,'').replace(',','.'));update()}));
+ update();
+}
+function update(){
+ const c=cur,v={};let bad=false;
+ c.f.forEach(f=>{v[f.k]=vals[f.k];const w=main.querySelector(`[data-k="${f.k}"]`);w.classList.toggle('hide',!!(f.when&&!f.when(vals)));if(!f.o&&!isFinite(v[f.k]))bad=true});
+ const res=document.getElementById('res');
+ if(bad){res.innerHTML='<p class="warn">Заполните все поля числами, например 12 или 12,5.</p>';return}
+ const o=c.c(v);
+ const tot=(o.split||[]).reduce((a,s)=>a+s.v,0)||1;
+ res.innerHTML=`<div class="hero">${o.h}</div><div class="big">${o.big}</div>`+
+ (o.split?`<div class="bar">${o.split.map(s=>`<i class="c-${s.c}" style="width:${s.v/tot*100}%"></i>`).join('')}</div><div class="leg">${o.split.map(s=>`<span><b class="c-${s.c}"></b>${s.l}</span>`).join('')}</div>`:'')+
+ `<dl>${o.rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>`+(o.note?`<p class="note">${o.note}</p>`:'')+(o.ch||'');
+}
+function route(){const id=location.hash.slice(1),c=C.find(x=>x.id==id)||C[0];
+ nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.id==c.id));build(c)}
+window.addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
