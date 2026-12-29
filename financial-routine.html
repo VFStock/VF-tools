@@ -835,6 +835,42 @@ html[data-theme] .hero-header .header-hint{margin:8px 0 0!important;max-width:mi
 .hero-header .header-hint li{margin:0;padding-left:1px}
 @media(max-width:600px){html[data-theme] .hero-header .header-hint{max-width:100%!important;font-size:14px;line-height:1.3;margin-top:7px!important}.hero-header .header-hint strong{font-size:15px}}
 </style>
+
+<style id="mobile-task-alignment">
+@media(max-width:600px){
+ #tasks > .task:not(.custom-added){
+   display:grid!important;
+   grid-template-columns:22px minmax(0,1fr) var(--done-column)!important;
+   column-gap:9px!important;
+   align-items:start!important;
+   padding:11px 0 11px 10px!important;
+ }
+ #tasks > .task:not(.custom-added) > input[type=checkbox]:not(.completion-check){
+   grid-column:1;grid-row:1;align-self:start;justify-self:start;
+   width:22px!important;height:22px!important;margin:0!important;
+ }
+ #tasks > .task:not(.custom-added) > label:has(> .task-num){
+   display:grid!important;grid-template-columns:28px minmax(0,1fr);
+   column-gap:5px;align-items:start;grid-column:2;grid-row:1;
+   min-width:0;padding:0!important;line-height:1.4;
+ }
+ #tasks > .task > label > .task-num{
+   display:block;min-width:0!important;line-height:inherit;
+ }
+ #tasks > .task > .completion-check{
+   grid-column:3;grid-row:1;align-self:start;justify-self:center;margin:0!important;
+ }
+ #tasks > .custom-added{
+   display:grid!important;grid-template-columns:22px 28px minmax(0,1fr) 22px var(--done-column)!important;
+   column-gap:5px!important;align-items:start!important;padding:11px 0 11px 10px!important;
+ }
+ #tasks > .custom-added > input[type=checkbox]:not(.completion-check){grid-column:1;grid-row:1;margin:0!important}
+ #tasks > .custom-added > .custom-number{grid-column:2;grid-row:1;line-height:1.4}
+ #tasks > .custom-added > .custom-task-label{grid-column:3;grid-row:1;min-width:0;padding:0!important;line-height:1.4}
+ #tasks > .custom-added > .remove-task{grid-column:4;grid-row:1;padding:0!important}
+ #tasks > .custom-added > .completion-check{grid-column:5;grid-row:1;justify-self:center;align-self:start}
+}
+</style>
 </head>
 <body>
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
